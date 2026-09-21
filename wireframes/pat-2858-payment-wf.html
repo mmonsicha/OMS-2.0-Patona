@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Wireframe PAT-2858</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: low-fi wireframe sheet, calm, annotated like a designer's board
+   IDEA: a wireframe board — grey frames pinned on a page, numbered sticky notes beside each
+   PICTURE: the frames themselves (modal, full screen, customer display, EDC, receipts)
+   COLOUR and TYPE: greys + one orange accent (Patona primary) for CTAs and notes; Noto Sans Thai
+   LAYOUT: section nav, then each flow as a row of frames that wraps; notes under frames */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f4f5,#16171a);--paper:light-dark(#fff,#1f2024);--ink:light-dark(#18181b,#ececee);
+  --mut:light-dark(#71717a,#a1a1aa);--line:light-dark(#d4d4d8,#3f3f46);--blk:light-dark(#e4e4e7,#2e2f34);
+  --acc:#EF5B25;--note:light-dark(#fff4d6,#3a3220);--noteInk:light-dark(#6b4a00,#f3d58a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+header.band{padding:clamp(24px,4vw,48px) max(5vw,16px) 12px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);max-width:70ch;margin:0}
+.dec{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dec span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+html{scroll-padding-top:64px}
+section.band{padding:28px max(5vw,16px)}
+h2{font-size:24px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px;max-width:75ch}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.fr{width:340px;max-width:100%}
+.fr.wide{width:620px}
+.cap{font-size:13px;font-weight:600;margin:0 0 6px}
+.cap b{color:var(--acc)}
+.scr{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.mh{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.mh .x{margin-left:auto;color:var(--mut)}
+.amt{text-align:center;padding:12px}.amt small{display:block;color:var(--mut);font-size:13px}.amt b{font-size:26px}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;font-size:12px}
+.tabs i{flex:1;font-style:normal;text-align:center;padding:8px 4px;color:var(--mut);white-space:nowrap}
+.tabs i.on{color:var(--acc);border-bottom:2px solid var(--acc);font-weight:600}
+.bd{padding:12px 14px;display:grid;gap:9px}
+.lb{font-size:12px;color:var(--mut)}
+.in{height:34px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:13px;color:var(--mut)}
+.in.lock{background:var(--blk)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips i{font-style:normal;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px}
+.chips i.on{border-color:var(--acc);color:var(--acc)}
+.box{background:var(--blk);border-radius:8px;padding:8px 10px;font-size:13px;display:grid;gap:2px}
+.box div{display:flex;justify-content:space-between}
+.qr{width:120px;height:120px;margin:4px auto;background:repeating-conic-gradient(var(--ink) 0 25%,var(--paper) 0 50%) 0 0/16px 16px;border:6px solid var(--paper);outline:1px solid var(--line)}
+.qr.big{width:220px;height:220px;background-size:24px 24px}
+.info{background:var(--blk);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mut)}
+.warn{border:1px dashed var(--acc);border-radius:8px;padding:8px 10px;font-size:12px}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.bt{height:36px;border-radius:8px;display:grid;place-items:center;font-size:13px;border:1px solid var(--line)}
+.bt.p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.bt.dis{opacity:.4}
+.ln{height:8px;border-radius:4px;background:var(--blk)}
+.ctr{text-align:center;display:grid;justify-items:center;gap:6px;padding:18px 14px}
+.dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--mut)}
+.pill{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:1px 9px;font-size:12px}
+.pill.g{border-color:var(--line);color:var(--mut)}
+.pill.cod{border-color:#7c3aed;color:#7c3aed;background:light-dark(#f4effe,#2a2140)}
+.dark{background:#18181b;color:#fafafa}
+.dark .lb,.dark small{color:#a1a1aa}
+.note{background:var(--note);color:var(--noteInk);border-radius:8px;padding:8px 10px;font-size:12.5px;margin-top:8px}
+.note ol{margin:0;padding-left:18px}
+.tv{aspect-ratio:16/10;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;padding:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.tbl th{color:var(--mut);font-weight:500}
+.label{border:2px dashed var(--line);border-radius:8px;padding:10px;font-size:12px;display:grid;gap:4px}
+.label .cod{font-size:22px;font-weight:700;border:2px solid var(--ink);text-align:center;border-radius:6px;padding:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin-bottom:14px}
+.flow b{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-weight:500}
+@media(max-width:600px){.fr,.fr.wide{width:100%}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Wireframe หน้าต่างชำระเงินหน้าขาย</h1>
+  <p class="lead">DES-2230 / PAT-2858 · ต่อยอด modal เดิม (เงินสด, โอน) เพิ่มพร้อมเพย์ QR พร้อมจอลูกค้าและ EDC, บัตรเครดิต/เดบิต และ COD · ข้อมูลในจอเป็นตัวอย่าง</p>
+  <div class="dec"><span>บัตร: รองรับไว้ก่อน (เคาะ 4 ธ.ค.)</span><span>จอลูกค้า + EDC: รองรับไว้ก่อน</span><span>QR: เฉพาะโหมด SukiPay</span><span class="pill">v2 · แก้ตาม usability F1–F10</span></div>
+</header>
+<nav class="scroll">
+  <a href="#pos">1 POS modal</a><a href="#qr">2 พร้อมเพย์ QR</a><a href="#cd">3 จอลูกค้า</a><a href="#edc">4 EDC</a><a href="#card">5 บัตร</a><a href="#cod">6 COD</a><a href="#onl">7 ออนไลน์</a><a href="#res">8 ผลลัพธ์</a><a href="#sys">9 กติกาแท็บและสี</a>
+</nav>
+
+<section class="band" id="pos">
+  <h2>1. POS — หน้าต่างชำระเงิน</h2>
+  <p class="sub">กด "ชำระเงิน" ยังไม่สร้างออเดอร์ สร้างพร้อมบันทึกการชำระตอนกดยืนยัน แท็บเรียงตามความถี่ที่ใช้ แท็บที่สาขาไม่เปิดหรือไม่ผ่านเงื่อนไขจะไม่แสดง</p>
+  <div class="flow"><b>ตะกร้า</b>→<b>ชำระเงิน</b>→<b>เช็กสต็อก</b>→<b>Modal</b>→<b>ยืนยัน = สร้างออเดอร์ + ชำระ</b>→<b>สำเร็จ</b></div>
+  <div class="row">
+    <div class="fr"><p class="cap"><b>1.1</b> เงินสด (default)</p>
+      <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
+        <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
+        <div class="tabs"><i class="on">฿ เงินสด</i><i>⇄ โอน</i><i>▦ QR</i><i>▭ บัตร</i><i>⛟ COD</i></div>
+        <div class="bd"><div class="info">กดยืนยันแล้วระบบสร้างออเดอร์และบันทึกการชำระพร้อมกัน</div>
+          <div class="lb">จำนวนเงินที่รับ *</div><div class="in">฿ 1,000.00</div>
+          <div class="chips"><i>พอดี</i><i>+100</i><i>+500</i><i>+1,000</i></div>
+          <div class="box"><div><span>รับเงินมา</span><b>฿1,000.00</b></div><div><span>เงินทอน</span><b>฿310.00</b></div></div></div>
+        <div class="ft"><div class="bt">ปิด</div><div class="bt p">ยืนยัน</div></div></div>
+      <div class="note"><ol><li>แท็บ COD แสดงเมื่อทุกหมวดเป็นจัดส่ง/ให้บริการที่บ้าน</li><li>QR ซ่อนในโหมดปกติ</li><li>ปิด = ไม่สร้างออเดอร์ ตะกร้าอยู่ครบ</li></ol></div></div>
+    <div class="fr"><p class="cap"><b>1.2</b> โอนผ่านธนาคาร (มีอยู่แล้ว)</p>
+      <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
+        <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
+        <div class="tabs"><i>฿ เงินสด</i><i class="on">⇄ โอน</i><i>▦ QR</i><i>▭ บัตร</i><i>⛟ COD</i></div>
+        <div class="bd"><div class="lb">บัญชีที่รับโอน *</div><div class="in">กสิกรไทย 012-3-45678-9 ▾</div>
+          <div class="lb">จำนวนเงินตามสลิป * (SukiPay)</div><div class="in">฿ 690.00 &nbsp;<span class="pill g">พอดี</span></div>
+          <div class="lb">วันที่ / เวลาโอน *</div><div class="in">04/12/2569 · 10:30</div>
+          <div class="in" style="border-style:dashed">⇪ แนบสลิป (POS ไม่บังคับ)</div></div>
+        <div class="ft"><div class="bt">ปิด</div><div class="bt p">ยืนยัน</div></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="qr">
+  <h2>2. พร้อมเพย์ QR</h2>
+  <p class="sub">ยอดล็อกใน QR เต็มยอดที่เหลือ ระบบยังไม่ตรวจเงินเข้าเอง แคชเชียร์กดยืนยันรับเงินหลังเห็นในแอปธนาคาร เลือกได้ว่าจะแสดง QR ที่ไหน</p>
+  <div class="row">
+    <div class="fr"><p class="cap"><b>2.1</b> แท็บ QR + ตัวเลือกจอแสดงผล</p>
+      <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
+        <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
+        <div class="tabs"><i>฿ เงินสด</i><i>⇄ โอน</i><i class="on">▦ QR</i><i>▭ บัตร</i><i>⛟ COD</i></div>
+        <div class="bd"><div class="in">เงินเข้า: พร้อมเพย์ 081-234-5678 ▾</div>
+          <div class="qr"></div>
+          <div class="lb" style="text-align:center">แสดง QR ให้ลูกค้าที่</div>
+          <div class="chips" style="justify-content:center"><i class="on">จอนี้ (เต็มจอ)</i><i style="opacity:.45">จอลูกค้า · ยังไม่ได้จับคู่</i><i>เครื่อง EDC</i></div>
+          <div class="lb" style="text-align:center"><u style="color:var(--acc)">ตั้งค่าจอลูกค้า</u> <span class="pill">v2 · F4</span></div>
+          <div class="info">ลูกค้าสแกนแล้ว ตรวจเงินเข้าในแอปธนาคารของร้านก่อนกดยืนยัน</div></div>
+        <div class="ft"><div class="bt">ปิด</div><div class="bt p">ยืนยันรับเงิน</div></div></div>
+      <div class="note"><ol><li>F4: ยังไม่ได้จับคู่จอลูกค้า/EDC → แสดงเป็นตัวเลือกที่กดไม่ได้ พร้อมลิงก์ "ตั้งค่า" (เห็นเฉพาะคนที่มีสิทธิ์ตั้งค่า คนอื่นเห็นข้อความ "ติดต่อผู้จัดการร้าน") ไม่ซ่อนเฉยๆ</li><li>ไม่มีบัญชีที่ตั้ง PromptPay ID → ซ่อนแท็บ</li></ol></div></div>
+    <div class="fr wide"><p class="cap"><b>2.2</b> L1 เต็มจอ — หันจอให้ลูกค้า</p>
+      <div class="scr"><div class="tv"><small class="lb">ร้านตัวอย่าง สาขาสุขุมวิท</small>
+        <div class="lb">ยอดที่ต้องชำระ</div><b style="font-size:40px">฿690.00</b>
+        <div class="qr big"></div><div class="lb">PromptPay · สแกนด้วยแอปธนาคาร ยอดเติมให้อัตโนมัติ</div></div></div>
+      <div class="note">ปุ่ม "ปิดเต็มจอ" เล็กมุมขวาบน (Esc ได้) กันลูกค้ากดโดน ไม่มีปุ่มยืนยันบนจอนี้</div></div>
+    <div class="fr"><p class="cap"><b>2.3</b> Dialog ยืนยันรับเงิน <span class="pill">v2 · F3</span></p>
+      <div class="scr"><div class="ctr"><b>ตรวจว่าเงินเข้าแล้ว</b>
+        <b style="font-size:34px">฿690.00</b>
+        <div class="box" style="width:100%"><div><span>เข้าบัญชี</span><b>พร้อมเพย์ 081-234-5678</b></div><div><span>QR สร้างเมื่อ</span><b>10:41</b></div></div>
+        <div class="lb" style="align-self:stretch;text-align:left">เลขอ้างอิง 4 ตัวท้ายจากแอปธนาคาร (ไม่บังคับ)</div><div class="in" style="align-self:stretch">เช่น 8F2K</div>
+        <div class="lb">ดูยอดนี้ในแอปธนาคารของร้านก่อน ระบบจะบันทึกการชำระและสร้างออเดอร์ทันที</div></div>
+        <div class="ft"><div class="bt">ยังไม่เห็นเงินเข้า</div><div class="bt p">เงินเข้าแล้ว ฿690</div></div></div>
+      <div class="note">F3: ยอดตัวใหญ่ + บัญชี + เวลา ให้เทียบกับแอปได้ทันที ปุ่มยืนยันระบุยอดในตัว เลขอ้างอิงช่วยตอนกระทบยอดและทำให้ต้องหยุดดูแอปจริง</div></div>
+  </div>
+</section>
+
+<section class="band" id="cd">
+  <h2>3. จอลูกค้า (Customer Display) — L2</h2>
+  <p class="sub">แคชเชียร์อยู่หลังเคาน์เตอร์ จอที่ 2 หรือแท็บเล็ตหันหาลูกค้า เปิดผ่านลิงก์ของเครื่อง POS แล้วจับคู่ด้วยรหัส 6 หลัก จอนี้ดูอย่างเดียว ไม่มีปุ่ม</p>
+  <div class="flow"><b>Idle</b>→<b>ตะกร้าสด</b>→<b>QR รอสแกน</b>→<b>ขอบคุณ</b>→<b>Idle</b></div>
+  <div class="row">
+    <div class="fr"><p class="cap"><b>3.1</b> จับคู่จอ (ครั้งแรก)</p>
+      <div class="scr dark"><div class="tv"><div class="lb">เปิดบนจอลูกค้า</div><b style="font-size:30px;letter-spacing:6px">482 913</b><div class="lb">กรอกรหัสนี้ที่ POS › ตั้งค่า › จอลูกค้า</div></div></div></div>
+    <div class="fr"><p class="cap"><b>3.2</b> Idle</p>
+      <div class="scr dark"><div class="tv"><div class="dot">ร</div><b>ร้านตัวอย่าง</b><div class="lb">ยินดีต้อนรับ</div></div></div></div>
+    <div class="fr"><p class="cap"><b>3.3</b> ตะกร้าสด (sync ตามแคชเชียร์)</p>
+      <div class="scr dark"><div class="tv" style="place-items:stretch;text-align:left">
+        <div class="box" style="background:#27272a"><div><span>เสื้อยืดคอตตอน ×1</span><span>฿390</span></div><div><span>หมวกแก๊ป ×1</span><span>฿250</span></div><div><span>ค่าจัดส่ง</span><span>฿50</span></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:20px"><span>รวม</span><b>฿690.00</b></div></div></div></div>
+    <div class="fr"><p class="cap"><b>3.4</b> QR รอสแกน</p>
+      <div class="scr dark"><div class="tv"><div class="lb">สแกนเพื่อชำระ</div><b style="font-size:26px">฿690.00</b><div class="qr" style="border-color:#fff"></div></div></div></div>
+    <div class="fr"><p class="cap"><b>3.5</b> ขอบคุณ (5 วิ แล้วกลับ Idle)</p>
+      <div class="scr dark"><div class="tv"><div class="dot" style="color:#4ade80;border-color:#4ade80">✓</div><b>ชำระเงินเรียบร้อย ขอบคุณค่ะ</b><div class="lb">ชำระด้วย พร้อมเพย์ QR</div></div></div>
+      <div class="note">v2 · F8: แสดงเงินทอนเฉพาะการจ่ายเงินสด (เช่น "เงินทอน ฿310") จ่ายด้วย QR หรือบัตรแสดงวิธีที่จ่ายแทน</div></div>
+    <div class="fr"><p class="cap"><b>3.6</b> ฝั่งแคชเชียร์ระหว่างแสดงบนจอลูกค้า</p>
+      <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
+        <div class="bd"><div class="warn">● กำลังแสดง QR บนจอลูกค้า ฿690.00</div><div class="qr" style="width:70px;height:70px;background-size:10px 10px"></div>
+          <div class="info">จอลูกค้าหลุด → แสดงแถบเตือน "เชื่อมจอลูกค้าไม่ได้" พร้อมปุ่มแสดงเต็มจอที่นี่แทน</div></div>
+        <div class="ft"><div class="bt">ยกเลิกการแสดง</div><div class="bt p">ยืนยันรับเงิน</div></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="edc">
+  <h2>4. ส่งไปเครื่อง EDC — L3 (ใช้ทั้ง QR และบัตร)</h2>
+  <p class="sub">เมื่อเชื่อมเครื่อง EDC แล้ว ระบบได้ผลจากเครื่องเอง ไม่ต้องกดยืนยัน ใช้ชุดสถานะเดียวกันทั้ง QR และบัตร</p>
+  <div class="row">
+    <div class="fr"><p class="cap"><b>4.1</b> กำลังส่งยอด / รอลูกค้า <span class="pill">v2 · F1</span></p>
+      <div class="scr"><div class="ctr"><div class="dot">⋯</div><b>รอลูกค้าชำระที่เครื่อง EDC</b><div class="lb">EDC-01 · ฿690.00 · หมดเวลาใน 1:45</div></div>
+        <div class="ft"><div class="bt">ยกเลิกที่เครื่อง</div><div class="bt p dis">กำลังรอ…</div></div></div>
+      <div class="note">F1: ปุ่มยกเลิกไม่ปิดหน้าต่างทันที ระบบสั่งยกเลิกที่เครื่องก่อน แล้วรอเครื่องตอบ</div></div>
+    <div class="fr"><p class="cap"><b>4.1b</b> กำลังยกเลิกที่เครื่อง <span class="pill">v2 · F1</span></p>
+      <div class="scr"><div class="ctr"><div class="dot">⋯</div><b>กำลังยกเลิกที่เครื่อง EDC…</b><div class="lb">ห้ามให้ลูกค้าแตะบัตรตอนนี้</div></div>
+        <div class="ft"><div class="bt dis">ปิด</div><div class="bt dis">รอเครื่องตอบ</div></div></div>
+      <div class="note">เครื่องตอบ "ยกเลิกแล้ว" → กลับ modal เลือกวิธีใหม่ · ตอบ "ชำระแล้ว" → ไป 4.2 สำเร็จ (สร้างออเดอร์) · ไม่ตอบใน 15 วิ → 4.4</div></div>
+    <div class="fr"><p class="cap"><b>4.2</b> สำเร็จ (ได้ผลจากเครื่อง)</p>
+      <div class="scr"><div class="ctr"><div class="dot" style="color:#16a34a;border-color:#16a34a">✓</div><b>เครื่อง EDC ยืนยันแล้ว</b><div class="lb">VISA •••• 4242 · Approval A1B2C3</div></div>
+        <div class="ft"><div class="bt">พิมพ์ใบเสร็จ</div><div class="bt p">ขายรายการถัดไป</div></div></div></div>
+    <div class="fr"><p class="cap"><b>4.3</b> ล้มเหลว / หมดเวลา / เครื่องออฟไลน์</p>
+      <div class="scr"><div class="ctr"><div class="dot" style="color:#dc2626;border-color:#dc2626">!</div><b>บัตรถูกปฏิเสธ</b><div class="lb">ยังไม่สร้างออเดอร์ ลองใหม่หรือเปลี่ยนวิธีชำระ</div></div>
+        <div class="ft"><div class="bt">เปลี่ยนวิธีชำระ</div><div class="bt p">ลองใหม่</div></div></div>
+      <div class="note">เครื่องออฟไลน์ → ปุ่มรองเป็น "บันทึกเอง" ไปฟอร์ม 5.1</div></div>
+    <div class="fr"><p class="cap"><b>4.4</b> ไม่ทราบผล <span class="pill">v2 · F1</span></p>
+      <div class="scr"><div class="ctr"><div class="dot">?</div><b>ไม่ทราบผลจากเครื่อง EDC</b><div class="lb">ดูหน้าจอหรือสลิปของเครื่อง EDC-01 ว่ารายการ ฿690.00 สำเร็จหรือไม่ อย่าให้ลูกค้าจ่ายซ้ำจนกว่าจะเลือก</div></div>
+        <div class="ft"><div class="bt">เครื่องไม่สำเร็จ</div><div class="bt p">เครื่องสำเร็จแล้ว</div></div></div>
+      <div class="note">"สำเร็จแล้ว" → ไปฟอร์ม 5.1 ที่กรอกยอดและเครื่องไว้ให้ ต้องใส่รหัสอนุมัติจากสลิป · "ไม่สำเร็จ" → กลับ modal · ทุกครั้งบันทึก log ว่าเลือกด้วยมือ</div></div>
+  </div>
+</section>
+
+<section class="band" id="card">
+  <h2>5. บัตรเครดิต/เดบิต — ยังไม่เชื่อม EDC</h2>
+  <p class="sub">ระบบไม่ได้ตัดเงิน แค่บันทึกว่ารูดที่เครื่องธนาคารแล้ว ห้ามเก็บเลขบัตรเต็ม (PCI)</p>
+  <div class="row">
+    <div class="fr"><p class="cap"><b>5.1</b> บันทึกการรูดบัตร (manual) <span class="pill">v2 · F5</span></p>
+      <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
+        <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
+        <div class="tabs"><i>฿ เงินสด</i><i>⇄ โอน</i><i>▦ QR</i><i class="on">▭ บัตร</i><i>⛟ COD</i></div>
+        <div class="bd"><div style="display:flex;gap:8px;align-items:center"><span class="pill g">โหมด: บันทึกเอง</span><span class="lb">ไม่ได้เชื่อมเครื่อง EDC</span></div>
+          <div class="warn">รูดบัตรที่เครื่อง EDC ให้สำเร็จก่อนกดบันทึก</div>
+          <div class="lb">ประเภทบัตร *</div><div class="chips"><i class="on">เครดิต</i><i>เดบิต</i></div>
+          <div class="lb">ยอดที่รูด</div><div class="in lock">฿690.00 (เต็มยอด)</div>
+          <div class="lb">เครื่อง EDC / ธนาคาร</div><div class="in">EDC กสิกรไทย ▾</div>
+          <div class="lb">รหัสอนุมัติ *</div><div class="in">A1B2C3</div>
+          <div class="lb">เลข 4 ตัวท้าย (ไม่บังคับ)</div><div class="in">•••• 4242</div>
+          <div class="in" style="border-style:dashed">⇪ แนบรูปสลิป EDC (ไม่บังคับ)</div></div>
+        <div class="ft"><div class="bt">ปิด</div><div class="bt p">บันทึกการรูดบัตร</div></div></div>
+      <div class="note"><ol><li>F5: ป้ายโหมดอยู่บนสุดของแท็บเสมอ</li><li>เชื่อม EDC แล้ว → ดู 5.2</li><li>หมายเหตุ ≤255 อยู่ใต้สุด (ซ่อนใน "เพิ่มเติม")</li></ol></div></div>
+    <div class="fr"><p class="cap"><b>5.2</b> แท็บบัตร เมื่อเชื่อม EDC แล้ว <span class="pill">v2 · F5</span></p>
+      <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
+        <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
+        <div class="tabs"><i>฿ เงินสด</i><i>⇄ โอน</i><i>▦ QR</i><i class="on">▭ บัตร</i><i>⛟ COD</i></div>
+        <div class="bd"><div style="display:flex;gap:8px;align-items:center"><span class="pill">● โหมด: เครื่อง EDC เชื่อมแล้ว</span></div>
+          <div class="in">เครื่อง: EDC-01 (เคาน์เตอร์ 1) ▾</div>
+          <div class="info">กดส่งยอด แล้วให้ลูกค้าแตะ เสียบ หรือรูดบัตรที่เครื่อง ระบบได้ผลเองไม่ต้องกรอก</div>
+          <div class="lb" style="text-align:center">เครื่องมีปัญหา? <u style="color:var(--acc)">บันทึกเองแทน</u></div></div>
+        <div class="ft"><div class="bt">ปิด</div><div class="bt p">ส่งยอดไปเครื่อง EDC</div></div></div>
+      <div class="note">"บันทึกเองแทน" สลับไป 5.1 ป้ายเปลี่ยนเป็น "บันทึกเอง" ทันที</div></div>
+  </div>
+</section>
+
+<section class="band" id="cod">
+  <h2>6. เก็บเงินปลายทาง (COD)</h2>
+  <p class="sub">กดบันทึกแล้วสร้างออเดอร์ทันที ไม่มีขั้นรับเงิน ตัวบอกว่าต้องเก็บเงินมาจากสถานะในระบบ ไม่พึ่งการพิมพ์หมายเหตุ</p>
+  <div class="row">
+    <div class="fr"><p class="cap"><b>6.1</b> แท็บ COD (POS)</p>
+      <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
+        <div class="tabs"><i>฿ เงินสด</i><i>⇄ โอน</i><i>▦ QR</i><i>▭ บัตร</i><i class="on">⛟ COD</i></div>
+        <div class="bd"><div class="box"><div><span>ยอดที่ต้องเก็บปลายทาง</span><b>฿690.00</b></div><div><span class="lb">รวมค่าจัดส่ง/ค่าเดินทาง</span><span></span></div></div>
+          <div class="warn">ออเดอร์จะรอเก็บเงินตอนส่งมอบ ไม่ต้องรับเงินตอนนี้</div></div>
+        <div class="ft"><div class="bt">ปิด</div><div class="bt p">บันทึกออเดอร์</div></div></div></div>
+    <div class="fr"><p class="cap"><b>6.2</b> สำเร็จ <span class="pill">v2 · F6</span></p>
+      <div class="scr"><div class="ctr"><div class="dot">✓</div><b>บันทึกออเดอร์แล้ว</b><div>POS-2026-1001 <span class="pill cod">รอเก็บเงินปลายทาง</span></div>
+        <div class="box" style="width:100%"><div><span>ยอดที่ต้องเก็บ</span><b>฿690.00</b></div></div>
+        <div class="chips" style="justify-content:center"><i>พิมพ์ใบปะหน้า</i><i>พิมพ์ใบสั่งขาย</i></div></div>
+        <div class="ft" style="grid-template-columns:1fr"><div class="bt p">ขายรายการถัดไป</div></div></div>
+      <div class="note">F6: ไม่มี "พิมพ์ใบเสร็จ" ตอนยังไม่ได้รับเงิน ใบเสร็จออกได้หลังบันทึกรับเงินปลายทาง (6.5) · ให้บริการที่บ้าน → ปุ่มเป็น "พิมพ์ใบงาน" แทนใบปะหน้า</div></div>
+    <div class="fr"><p class="cap"><b>6.3</b> ใบปะหน้า / ใบงานช่าง</p>
+      <div class="scr"><div class="bd"><div class="label"><b>ผู้รับ: สมหญิง รักดี</b><span class="lb">99/1 ถ.สุขุมวิท คลองเตย กทม. 10110</span><div class="cod">COD ฿690.00</div><span class="lb">POS-2026-1001 · Flash Express</span></div>
+        <div class="label"><b>ใบเสร็จ</b><div class="ln"></div><div class="ln" style="width:70%"></div><div style="border:1.5px solid var(--ink);text-align:center;font-weight:600;padding:3px">เก็บเงินปลายทาง ฿690.00</div></div></div></div>
+      <div class="note">ยอด COD ตัวใหญ่สุดบนใบปะหน้า คนส่งของต้องเห็นก่อนถึงหน้างาน ใบเสร็จแสดงแทนคำว่า "ชำระแล้ว"</div></div>
+    <div class="fr wide"><p class="cap"><b>6.4</b> หน้ารายการคำสั่งขาย</p>
+      <div class="scr"><div class="bd"><div class="chips"><i>ทั้งหมด</i><i>รอชำระ</i><i class="on">รอเก็บเงินปลายทาง</i><i>ชำระแล้ว</i></div>
+        <div class="scroll"><table class="tbl"><tr><th>ออเดอร์</th><th>ยอด</th><th>สถานะชำระ</th><th></th></tr>
+          <tr><td>POS-2026-1001</td><td>฿690</td><td><span class="pill cod">รอเก็บเงินปลายทาง</span></td><td>ดูรายละเอียด</td></tr>
+          <tr><td>ONL-2026-0004</td><td>฿1,250</td><td><span class="pill cod">รอเก็บเงินปลายทาง</span></td><td>ดูรายละเอียด</td></tr></table></div>
+        <div class="info">ประวัติออเดอร์ได้ system note อัตโนมัติ "เก็บเงินปลายทาง ฿690.00" · phase ถัดไป: แจ้งเตือนส่งมอบแล้วแต่ยังไม่บันทึกรับเงินเกิน N วัน</div></div></div></div>
+    <div class="fr"><p class="cap"><b>6.5</b> บันทึกรับเงินปลายทาง (หน้าต่างแยก)</p>
+      <div class="scr"><div class="mh">บันทึกรับเงินปลายทาง<span class="x">×</span></div>
+        <div class="bd"><div class="lb">ยอดที่ได้รับ</div><div class="in lock">฿690.00</div>
+          <div class="lb">เงินเข้ามาทาง *</div><div class="chips"><i>พนักงานส่งของรับเงินสด</i><i class="on">ขนส่งโอนเข้าบัญชี</i></div>
+          <div class="lb">บัญชีที่เงินเข้า *</div><div class="in">กสิกรไทย 012-3-45678-9 ▾</div>
+          <div class="lb">วันที่ได้รับเงิน *</div><div class="in">04/12/2569</div>
+          <div class="lb">หมายเหตุ</div><div class="in"></div></div>
+        <div class="ft"><div class="bt">ปิด</div><div class="bt p">บันทึกรับเงิน</div></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="onl">
+  <h2>7. ออนไลน์ — เลือกวิธีชำระก่อนบันทึก</h2>
+  <p class="sub">แถว "วิธีการชำระเงิน" ใต้ลูกค้า ไม่มีเงินสด หลังบันทึก (โหมด SukiPay) เปิดหน้าต่างของวิธีนั้นวิธีเดียว</p>
+  <div class="row">
+    <div class="fr"><p class="cap"><b>7.1</b> แถวในตะกร้า + error</p>
+      <div class="scr"><div class="bd"><div class="lb">ลูกค้า *</div><div class="in">สมหญิง รักดี ›</div>
+        <div class="lb">วิธีการชำระเงิน *</div><div class="in" style="border-color:#dc2626">เลือกวิธีชำระเงิน ›</div><div style="color:#dc2626;font-size:12px">เลือกวิธีชำระเงินก่อนบันทึก</div>
+        <div class="lb">Marketplace</div><div class="in lock">ชำระเงินผ่าน Shopee 🔒</div></div>
+        <div class="ft"><div class="bt">ล้างตะกร้า</div><div class="bt p">บันทึก</div></div></div></div>
+    <div class="fr"><p class="cap"><b>7.2</b> Drawer เลือกวิธี</p>
+      <div class="scr"><div class="mh">วิธีการชำระเงิน<span class="x">×</span></div>
+        <div class="bd"><div class="chips"><i>โอนผ่านธนาคาร</i><i class="on">พร้อมเพย์ QR</i><i>เก็บเงินปลายทาง</i></div>
+          <div class="info">ใช้กับทั้งออเดอร์ COD ใช้ได้เมื่อทุกหมวดเป็นจัดส่งหรือให้บริการที่บ้านลูกค้า</div></div>
+        <div class="ft"><div class="bt">ยกเลิก</div><div class="bt p">บันทึก</div></div></div>
+      <div class="note">v2 · F10: ซ่อนบัตรในช่องทางออนไลน์ไว้ก่อน เพราะต้องใช้ลิงก์ชำระที่ยังไม่มีนิยาม จะเพิ่มเมื่อ PO เคาะในการ์ดบัตร</div></div>
+    <div class="fr"><p class="cap"><b>7.3</b> QR ออนไลน์ (หลังบันทึก) <span class="pill">v2 · F2</span></p>
+      <div class="scr"><div class="mh">ชำระเงิน <span style="color:var(--acc)">ONL-2026-0005</span><span class="x">×</span></div>
+        <div class="bd"><div class="qr"></div>
+          <div class="bt p">คัดลอกลิงก์ QR ส่งลูกค้า</div><div class="bt">ดาวน์โหลดรูป QR</div>
+          <div class="info">ส่งให้ลูกค้าทางแชท แล้วปิดหน้าต่างได้ เห็นเงินเข้าเมื่อไรค่อยกลับมายืนยันจากหน้ารายการ</div>
+          <div class="lb" style="text-align:center">ลูกค้าโอนมาแล้ว? <u style="color:var(--acc)">ยืนยันรับเงิน</u></div></div>
+        <div class="ft" style="grid-template-columns:1fr"><div class="bt">ปิด ชำระภายหลัง</div></div></div>
+      <div class="note">F2: ปุ่มหลักคือส่ง QR ยืนยันรับเงินเป็นลิงก์รองและยังต้องผ่าน dialog 2.3 · หลังคัดลอกแล้วปุ่มเปลี่ยนเป็น "คัดลอกแล้ว ✓"</div></div>
+  </div>
+</section>
+
+<section class="band" id="res">
+  <h2>8. ผลลัพธ์และกรณีผิดปกติ</h2>
+  <div class="row">
+    <div class="fr"><p class="cap"><b>8.1</b> สำเร็จ</p>
+      <div class="scr"><div class="ctr"><div class="dot">✓</div><b>ชำระเงินสำเร็จ</b><div class="lb">POS-2026-1002</div>
+        <div class="box" style="width:100%"><div><span>ยอดรวม</span><b>฿690</b></div><div><span>เงินสด</span><b>฿1,000</b></div><div><span>เงินทอน</span><b>฿310</b></div></div></div>
+        <div class="ft"><div class="bt">พิมพ์ใบเสร็จ</div><div class="bt p">ขายรายการถัดไป</div></div></div></div>
+    <div class="fr"><p class="cap"><b>8.2</b> ชำระบางส่วน (SukiPay)</p>
+      <div class="scr"><div class="ctr"><div class="dot">!</div><b>ชำระเงินบางส่วน</b>
+        <div class="box" style="width:100%"><div><span>ชำระแล้ว</span><b>฿500</b></div><div><span>ค้างชำระ</span><b>฿190</b></div></div></div>
+        <div class="ft"><div class="bt">ปิดและค้างชำระ</div><div class="bt p">ชำระเพิ่ม</div></div></div></div>
+    <div class="fr"><p class="cap"><b>8.3</b> สต็อกไม่พอ / คลังขัดข้อง</p>
+      <div class="scr"><div class="ctr"><div class="dot">!</div><b>สต็อกไม่พอ</b><div class="lb">รองเท้าผ้าใบ สั่งได้อีก 1 ชิ้น · ยังไม่สร้างออเดอร์ ตะกร้าอยู่ครบ</div></div>
+        <div class="ft"><div class="bt">ปิด</div><div class="bt p">แก้ตะกร้า</div></div></div></div>
+    <div class="fr"><p class="cap"><b>8.4</b> กำลังบันทึก (กันกดซ้ำ)</p>
+      <div class="scr"><div class="bd"><div class="ln"></div><div class="ln" style="width:60%"></div></div>
+        <div class="ft"><div class="bt dis">ปิด</div><div class="bt p dis">กำลังบันทึก…</div></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="sys">
+  <h2>9. กติกาแท็บและสีสถานะ <span class="pill">v2 · F7 F9</span></h2>
+  <div class="row">
+    <div class="fr wide"><p class="cap"><b>9.1</b> แท็บวิธีชำระ (F7)</p>
+      <div class="scr"><div class="tabs"><i class="on">฿ เงินสด</i><i>⇄ โอน</i><i>▦ QR</i><i>▭ บัตร</i><i>⛟ COD</i></div>
+        <div class="bd"><div class="lb">กว้างน้อยกว่า 420px → grid 3 คอลัมน์ 2 แถว</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px">
+            <div class="in" style="justify-content:center;border-color:var(--acc);color:var(--acc)">฿ เงินสด</div><div class="in" style="justify-content:center">⇄ โอน</div><div class="in" style="justify-content:center">▦ QR</div><div class="in" style="justify-content:center">▭ บัตร</div><div class="in" style="justify-content:center">⛟ COD</div></div></div></div>
+      <div class="note">ชื่อแท็บสั้นคงที่ทุกจอ: เงินสด / โอน / QR / บัตร / COD พร้อมไอคอน ชื่อเต็มใช้ในเนื้อหาและใบเสร็จ ลำดับคงที่ แท็บที่ไม่เปิดใช้ซ่อนไปโดยไม่สลับลำดับ</div></div>
+    <div class="fr"><p class="cap"><b>9.2</b> สีสถานะชำระ (F9)</p>
+      <div class="scr"><div class="bd">
+        <div><span class="pill g">รอชำระ</span> เทา</div>
+        <div><span class="pill" style="border-color:#b45309;color:#b45309">ชำระบางส่วน</span> เหลืองอำพัน</div>
+        <div><span class="pill cod">รอเก็บเงินปลายทาง</span> ม่วง</div>
+        <div><span class="pill" style="border-color:#0369a1;color:#0369a1">ชำระผ่านแพลตฟอร์ม</span> ฟ้า</div>
+        <div><span class="pill" style="border-color:#16a34a;color:#16a34a">ชำระแล้ว</span> เขียว</div></div></div>
+      <div class="note">สีส้มใช้กับปุ่มหลักอย่างเดียว ไม่ใช้กับสถานะ ตอน vibe code ใช้ token สถานะของ DS</div></div>
+  </div>
+</section>
+</body>
+</html>

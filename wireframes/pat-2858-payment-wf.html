@@ -246,7 +246,7 @@ h2{font-size:24px;margin:0 0 4px}
         <div class="box" style="width:100%"><div><span>ยอดที่ต้องเก็บ</span><b>฿690.00</b></div></div>
         <div class="chips" style="justify-content:center"><i>พิมพ์ใบปะหน้า</i><i>พิมพ์ใบสั่งขาย</i></div></div>
         <div class="ft" style="grid-template-columns:1fr"><div class="bt p">ขายรายการถัดไป</div></div></div>
-      <div class="note">F6: ไม่มี "พิมพ์ใบเสร็จ" ตอนยังไม่ได้รับเงิน ใบเสร็จออกได้หลังบันทึกรับเงินปลายทาง (6.5) · ให้บริการที่บ้าน → ปุ่มเป็น "พิมพ์ใบงาน" แทนใบปะหน้า</div></div>
+      <div class="note">F6: ไม่มี "พิมพ์ใบเสร็จ" ตอนยังไม่ได้รับเงิน ใบเสร็จออกได้หลังบันทึกรับเงินปลายทาง (6.5) · ให้บริการที่บ้าน → ปุ่มเป็น "พิมพ์ใบงาน" แทนใบปะหน้า · v3: ออนไลน์ที่เลือก COD กดบันทึกแล้วแสดงหน้าต่างนี้เหมือน POS</div></div>
     <div class="fr"><p class="cap"><b>6.3</b> ใบปะหน้า / ใบงานช่าง</p>
       <div class="scr"><div class="bd"><div class="label"><b>ผู้รับ: สมหญิง รักดี</b><span class="lb">99/1 ถ.สุขุมวิท คลองเตย กทม. 10110</span><div class="cod">COD ฿690.00</div><span class="lb">POS-2026-1001 · Flash Express</span></div>
         <div class="label"><b>ใบเสร็จ</b><div class="ln"></div><div class="ln" style="width:70%"></div><div style="border:1.5px solid var(--ink);text-align:center;font-weight:600;padding:3px">เก็บเงินปลายทาง ฿690.00</div></div></div></div>
@@ -283,14 +283,13 @@ h2{font-size:24px;margin:0 0 4px}
           <div class="info">ใช้กับทั้งออเดอร์ COD ใช้ได้เมื่อทุกหมวดเป็นจัดส่งหรือให้บริการที่บ้านลูกค้า</div></div>
         <div class="ft"><div class="bt">ยกเลิก</div><div class="bt p">บันทึก</div></div></div>
       <div class="note">v2 · F10: ซ่อนบัตรในช่องทางออนไลน์ไว้ก่อน เพราะต้องใช้ลิงก์ชำระที่ยังไม่มีนิยาม จะเพิ่มเมื่อ PO เคาะในการ์ดบัตร</div></div>
-    <div class="fr"><p class="cap"><b>7.3</b> QR ออนไลน์ (หลังบันทึก) <span class="pill">v2 · F2</span></p>
+    <div class="fr"><p class="cap"><b>7.3</b> QR ออนไลน์ (หลังบันทึก) <span class="pill">v3</span></p>
       <div class="scr"><div class="mh">ชำระเงิน <span style="color:var(--acc)">ONL-2026-0005</span><span class="x">×</span></div>
         <div class="bd"><div class="qr"></div>
-          <div class="bt p">คัดลอกลิงก์ QR ส่งลูกค้า</div><div class="bt">ดาวน์โหลดรูป QR</div>
-          <div class="info">ส่งให้ลูกค้าทางแชท แล้วปิดหน้าต่างได้ เห็นเงินเข้าเมื่อไรค่อยกลับมายืนยันจากหน้ารายการ</div>
-          <div class="lb" style="text-align:center">ลูกค้าโอนมาแล้ว? <u style="color:var(--acc)">ยืนยันรับเงิน</u></div></div>
-        <div class="ft" style="grid-template-columns:1fr"><div class="bt">ปิด ชำระภายหลัง</div></div></div>
-      <div class="note">F2: ปุ่มหลักคือส่ง QR ยืนยันรับเงินเป็นลิงก์รองและยังต้องผ่าน dialog 2.3 · หลังคัดลอกแล้วปุ่มเปลี่ยนเป็น "คัดลอกแล้ว ✓"</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="bt">🔗 คัดลอกลิงก์</div><div class="bt">⤓ ดาวน์โหลด QR</div></div>
+          <div class="info">ส่งลิงก์หรือ QR ให้ลูกค้าทางแชท เห็นเงินเข้าแล้วกดยืนยันรับเงินได้เลย หรือปิดไว้แล้วค่อยยืนยันจากหน้ารายการภายหลัง</div></div>
+        <div class="ft"><div class="bt">ปิด ชำระภายหลัง</div><div class="bt p">ยืนยันรับเงิน</div></div></div>
+      <div class="note">v3: ปุ่มแชร์ใช้คำสั้น "คัดลอกลิงก์" / "ดาวน์โหลด QR" (คัดลอกแล้วปุ่มเปลี่ยนเป็น "คัดลอกแล้ว" 2 วิ) · รู้แล้วว่าลูกค้าจ่ายจริง กด "ยืนยันรับเงิน" ได้ทันที ยังผ่าน dialog 2.3 ให้เทียบยอดก่อนบันทึก · ไม่มีตัวเลือกจอแสดง QR เพราะลูกค้าไม่ได้อยู่หน้าร้าน</div></div>
   </div>
 </section>
 

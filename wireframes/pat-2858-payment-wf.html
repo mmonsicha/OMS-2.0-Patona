@@ -150,24 +150,30 @@ h2{font-size:24px;margin:0 0 4px}
 <section class="band" id="cd">
   <h2>3. จอลูกค้า (Customer Display) — L2</h2>
   <p class="sub">แคชเชียร์อยู่หลังเคาน์เตอร์ จอที่ 2 หรือแท็บเล็ตหันหาลูกค้า เปิดผ่านลิงก์ของเครื่อง POS แล้วจับคู่ด้วยรหัส 6 หลัก จอนี้ดูอย่างเดียว ไม่มีปุ่ม</p>
-  <div class="flow"><b>Idle</b>→<b>ตะกร้าสด</b>→<b>QR รอสแกน</b>→<b>ขอบคุณ</b>→<b>Idle</b></div>
+  <div class="flow"><b>Idle</b>→<b>ตะกร้าสด</b>→<b>QR รอสแกน</b>→<b>ขอบคุณ / เงินทอน</b>→<span>แคชเชียร์กด "ขายรายการถัดไป"</span>→<b>Idle</b></div>
   <div class="row">
     <div class="fr"><p class="cap"><b>3.1</b> จับคู่จอ (ครั้งแรก)</p>
       <div class="scr dark"><div class="tv"><div class="lb">เปิดบนจอลูกค้า</div><b style="font-size:30px;letter-spacing:6px">482 913</b><div class="lb">กรอกรหัสนี้ที่ POS › ตั้งค่า › จอลูกค้า</div></div></div></div>
     <div class="fr"><p class="cap"><b>3.2</b> Idle</p>
       <div class="scr dark"><div class="tv"><div class="dot">ร</div><b>ร้านตัวอย่าง</b><div class="lb">ยินดีต้อนรับ</div></div></div></div>
     <div class="fr"><p class="cap"><b>3.3</b> ตะกร้าสด (sync ตามแคชเชียร์)</p>
-      <div class="scr dark"><div class="tv" style="place-items:stretch;text-align:left">
-        <div class="box" style="background:#27272a"><div><span>เสื้อยืดคอตตอน ×1</span><span>฿390</span></div><div><span>หมวกแก๊ป ×1</span><span>฿250</span></div><div><span>ค่าจัดส่ง</span><span>฿50</span></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:20px"><span>รวม</span><b>฿690.00</b></div></div></div></div>
+      <div class="scr dark"><div class="tv" style="place-items:stretch;text-align:left;gap:6px">
+        <div class="box" style="background:#27272a"><div><span>เสื้อยืดคอตตอน ×1</span><span>฿390</span></div><div><span>หมวกแก๊ป ×1</span><span>฿250</span></div></div>
+        <div style="font-size:12px;display:grid;gap:2px;opacity:.85"><div style="display:flex;justify-content:space-between"><span>ราคารวม</span><span>฿640.00</span></div><div style="display:flex;justify-content:space-between;color:#4ade80"><span>ส่วนลด (SALE50)</span><span>−฿50.00</span></div><div style="display:flex;justify-content:space-between"><span>ค่าจัดส่ง/ค่าเดินทาง</span><span>฿50.00</span></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:20px;border-top:1px solid #3f3f46;padding-top:4px"><span>ยอดที่ต้องชำระ</span><b style="color:#fb923c">฿640.00</b></div></div></div>
+      <div class="note">v3: มีส่วนลดหรือค่าจัดส่ง/ค่าเดินทาง → แสดงราคารวม ส่วนลด (พร้อมโค้ด/เหตุผล) และค่าส่งก่อนยอดที่ต้องชำระ ไม่มีทั้งสองอย่าง → แสดงแค่ยอดที่ต้องชำระ</div></div>
     <div class="fr"><p class="cap"><b>3.4</b> QR รอสแกน</p>
-      <div class="scr dark"><div class="tv"><div class="lb">สแกนเพื่อชำระ</div><b style="font-size:26px">฿690.00</b><div class="qr" style="border-color:#fff"></div></div></div></div>
-    <div class="fr"><p class="cap"><b>3.5</b> ขอบคุณ (5 วิ แล้วกลับ Idle)</p>
+      <div class="scr dark"><div class="tv"><div class="lb">สแกนเพื่อชำระ</div><b style="font-size:26px">฿640.00</b><div class="qr" style="border-color:#fff"></div></div></div></div>
+    <div class="fr"><p class="cap"><b>3.5a</b> ขอบคุณ · เงินสด (มีเงินทอน)</p>
+      <div class="scr dark"><div class="tv"><div class="dot" style="color:#4ade80;border-color:#4ade80">✓</div><b>ชำระเงินเรียบร้อย ขอบคุณค่ะ</b><div class="lb">รับเงินมา ฿1,000.00</div>
+        <div style="background:#27272a;border-radius:8px;padding:6px 18px"><div class="lb">เงินทอน</div><b style="font-size:30px;color:#fb923c">฿360.00</b></div></div></div>
+      <div class="note">v3: เงินสดแสดงเงินที่รับมาและเงินทอนตัวใหญ่ ถ้ารับพอดีแสดง "รับเงินพอดี ไม่มีเงินทอน" หน้านี้ค้างไว้จนแคชเชียร์กด "ขายรายการถัดไป" (หรือเริ่มหยิบสินค้าใหม่) ไม่หายเองหลัง 5 วิแล้ว</div></div>
+    <div class="fr"><p class="cap"><b>3.5b</b> ขอบคุณ · QR / โอน / บัตร</p>
       <div class="scr dark"><div class="tv"><div class="dot" style="color:#4ade80;border-color:#4ade80">✓</div><b>ชำระเงินเรียบร้อย ขอบคุณค่ะ</b><div class="lb">ชำระด้วย พร้อมเพย์ QR</div></div></div>
-      <div class="note">v2 · F8: แสดงเงินทอนเฉพาะการจ่ายเงินสด (เช่น "เงินทอน ฿310") จ่ายด้วย QR หรือบัตรแสดงวิธีที่จ่ายแทน</div></div>
+      <div class="note">แสดงวิธีที่จ่ายจริงตามที่แคชเชียร์กดยืนยัน (ไม่ใช่แท็บที่ค้างอยู่หลังจ่าย) COD แสดง "บันทึกออเดอร์แล้ว ขอบคุณค่ะ · ชำระเงินปลายทาง" พร้อมยอด</div></div>
     <div class="fr"><p class="cap"><b>3.6</b> ฝั่งแคชเชียร์ระหว่างแสดงบนจอลูกค้า</p>
       <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
-        <div class="bd"><div class="warn">● กำลังแสดง QR บนจอลูกค้า ฿690.00</div><div class="qr" style="width:70px;height:70px;background-size:10px 10px"></div>
+        <div class="bd"><div class="warn">● กำลังแสดง QR บนจอลูกค้า ฿640.00</div><div class="qr" style="width:70px;height:70px;background-size:10px 10px"></div>
           <div class="info">จอลูกค้าหลุด → แสดงแถบเตือน "เชื่อมจอลูกค้าไม่ได้" พร้อมปุ่มแสดงเต็มจอที่นี่แทน</div></div>
         <div class="ft"><div class="bt">ยกเลิกการแสดง</div><div class="bt p">ยืนยันรับเงิน</div></div></div></div>
   </div>

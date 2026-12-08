@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Payment Wireframe PAT-2858</title>
+<meta name="claude:search" content="Low-fidelity wireframe board for a point-of-sale payment window: cash, bank transfer, PromptPay QR, card and cash-on-delivery tabs, with customer display and card terminal states. Grey frames with numbered sticky notes, in Thai. A UX wireframe sheet for a checkout modal.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE: low-fi wireframe sheet, calm, annotated like a designer's board
@@ -102,7 +103,7 @@ h2{font-size:24px;margin:0 0 4px}
           <div class="chips"><i>พอดี</i><i>+100</i><i>+500</i><i>+1,000</i></div>
           <div class="box"><div><span>รับเงินมา</span><b>฿1,000.00</b></div><div><span>เงินทอน</span><b>฿310.00</b></div></div></div>
         <div class="ft"><div class="bt">ปิด</div><div class="bt p">ยืนยัน</div></div></div>
-      <div class="note"><ol><li>แท็บ COD แสดงเมื่อทุกหมวดเป็นจัดส่ง/ให้บริการที่บ้าน</li><li>QR ซ่อนในโหมดปกติ</li><li>ปิด = ไม่สร้างออเดอร์ ตะกร้าอยู่ครบ</li></ol></div></div>
+      <div class="note"><ol><li>แท็บ COD แสดงเมื่อทุกหมวดเป็นจัดส่ง/ให้บริการที่บ้าน</li><li>QR ซ่อนในโหมดปกติ</li><li>แท็บบัตรแสดงเมื่อสาขาเปิดช่องทาง "บัตร (เครื่อง EDC)" ในตั้งค่า › การชำระเงินเท่านั้น ไม่มีเครื่อง = ไม่เปิด = ไม่เห็นแท็บ</li><li>ปิด = ไม่สร้างออเดอร์ ตะกร้าอยู่ครบ</li></ol></div></div>
     <div class="fr"><p class="cap"><b>1.2</b> โอนผ่านธนาคาร (มีอยู่แล้ว)</p>
       <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
         <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
@@ -201,7 +202,7 @@ h2{font-size:24px;margin:0 0 4px}
 
 <section class="band" id="card">
   <h2>5. บัตรเครดิต/เดบิต — ยังไม่เชื่อม EDC</h2>
-  <p class="sub">ระบบไม่ได้ตัดเงิน แค่บันทึกว่ารูดที่เครื่องธนาคารแล้ว ห้ามเก็บเลขบัตรเต็ม (PCI)</p>
+  <p class="sub">ระบบไม่ได้ตัดเงิน แค่บันทึกว่ารูดที่เครื่องธนาคารแล้ว ห้ามเก็บเลขบัตรเต็ม (PCI) · ร้านต้องมีเครื่อง EDC ของธนาคารจริง แม้ไม่ได้เชื่อมกับระบบ จึงแสดงแท็บนี้เฉพาะสาขาที่เปิดช่องทาง "บัตร (เครื่อง EDC)" ในตั้งค่า ตัวเลือก "เครื่อง EDC / ธนาคาร" ในฟอร์มมาจากช่องทาง EDC ที่เปิดไว้ <span class="pill">v3</span></p>
   <div class="row">
     <div class="fr"><p class="cap"><b>5.1</b> บันทึกการรูดบัตร (manual) <span class="pill">v2 · F5</span></p>
       <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
@@ -321,7 +322,7 @@ h2{font-size:24px;margin:0 0 4px}
         <div class="bd"><div class="lb">กว้างน้อยกว่า 420px → grid 3 คอลัมน์ 2 แถว</div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px">
             <div class="in" style="justify-content:center;border-color:var(--acc);color:var(--acc)">฿ เงินสด</div><div class="in" style="justify-content:center">⇄ โอน</div><div class="in" style="justify-content:center">▦ QR</div><div class="in" style="justify-content:center">▭ บัตร</div><div class="in" style="justify-content:center">⛟ COD</div></div></div></div>
-      <div class="note">ชื่อแท็บสั้นคงที่ทุกจอ: เงินสด / โอน / QR / บัตร / COD พร้อมไอคอน ชื่อเต็มใช้ในเนื้อหาและใบเสร็จ ลำดับคงที่ แท็บที่ไม่เปิดใช้ซ่อนไปโดยไม่สลับลำดับ</div></div>
+      <div class="note">ชื่อแท็บสั้นคงที่ทุกจอ: เงินสด / โอน / QR / บัตร / COD พร้อมไอคอน ชื่อเต็มใช้ในเนื้อหาและใบเสร็จ ลำดับคงที่ แท็บที่ไม่เปิดใช้ซ่อนไปโดยไม่สลับลำดับ<br>เงื่อนไขแสดงแท็บ: เงินสด/โอน = เปิดช่องทางนั้น · QR = มีบัญชีที่ตั้ง PromptPay ID · บัตร = เปิดช่องทาง "บัตร (เครื่อง EDC)" · COD = ทุกหมวดเป็นจัดส่งหรือให้บริการที่บ้าน</div></div>
     <div class="fr"><p class="cap"><b>9.2</b> สีสถานะชำระ (F9)</p>
       <div class="scr"><div class="bd">
         <div><span class="pill g">รอชำระ</span> เทา</div>

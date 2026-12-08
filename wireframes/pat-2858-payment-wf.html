@@ -205,33 +205,29 @@ h2{font-size:24px;margin:0 0 4px}
 </section>
 
 <section class="band" id="card">
-  <h2>5. บัตรเครดิต/เดบิต — ยังไม่เชื่อม EDC</h2>
-  <p class="sub">ระบบไม่ได้ตัดเงิน แค่บันทึกว่ารูดที่เครื่องธนาคารแล้ว ห้ามเก็บเลขบัตรเต็ม (PCI) · ร้านต้องมีเครื่อง EDC ของธนาคารจริง แม้ไม่ได้เชื่อมกับระบบ จึงแสดงแท็บนี้เฉพาะสาขาที่เปิดช่องทาง "บัตร (เครื่อง EDC)" ในตั้งค่า ตัวเลือก "เครื่อง EDC / ธนาคาร" ในฟอร์มมาจากช่องทาง EDC ที่เปิดไว้ <span class="pill">v3</span></p>
+  <h2>5. บัตรเครดิต/เดบิต — บันทึกด้วยมือ</h2>
+  <p class="sub">พนักงานรูดบัตรที่เครื่องของร้านเอง หรือลูกค้าจ่ายผ่านลิงก์ของผู้ให้บริการรับชำระที่ร้านใช้ แล้วมาบันทึกที่นี่ ระบบไม่ได้ตัดบัตรเอง · แสดงเฉพาะสาขาที่เปิดรับบัตรไว้ · ใช้ฟอร์มเดียวกันทั้ง POS และออนไลน์ (7.5) · ห้ามมีช่องเลขบัตร (PCI) <span class="pill">v3 · ตามการ์ด 3.1</span></p>
   <div class="row">
-    <div class="fr"><p class="cap"><b>5.1</b> บันทึกการรูดบัตร (manual) <span class="pill">v2 · F5</span></p>
+    <div class="fr"><p class="cap"><b>5.1</b> บันทึกการรูดบัตร</p>
       <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
         <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
         <div class="tabs"><i>฿ เงินสด</i><i>⇄ โอน</i><i>▦ QR</i><i class="on">▭ บัตร</i><i>⛟ COD</i></div>
-        <div class="bd"><div style="display:flex;gap:8px;align-items:center"><span class="pill g">โหมด: บันทึกเอง</span><span class="lb">ไม่ได้เชื่อมเครื่อง EDC</span></div>
-          <div class="warn">รูดบัตรที่เครื่อง EDC ให้สำเร็จก่อนกดบันทึก</div>
-          <div class="lb">ประเภทบัตร *</div><div class="chips"><i class="on">เครดิต</i><i>เดบิต</i></div>
-          <div class="lb">ยอดที่รูด</div><div class="in lock">฿690.00 (เต็มยอด)</div>
-          <div class="lb">เครื่อง EDC / ธนาคาร</div><div class="in">EDC กสิกรไทย ▾</div>
-          <div class="lb">รหัสอนุมัติ *</div><div class="in">A1B2C3</div>
-          <div class="lb">เลข 4 ตัวท้าย (ไม่บังคับ)</div><div class="in">•••• 4242</div>
-          <div class="in" style="border-style:dashed">⇪ แนบรูปสลิป EDC (ไม่บังคับ)</div></div>
+        <div class="bd"><div class="lb">ประเภทบัตร *</div><div class="chips"><i class="on">บัตรเครดิต</i><i>บัตรเดบิต</i></div>
+          <div class="lb">ยอดที่รูดบัตร</div><div class="in lock">฿690.00</div>
+          <div class="lb">เลขอ้างอิงรายการ *</div><div class="in">A1B2C3</div><div class="lb" style="font-size:11px">รหัสอนุมัติ (APPR CODE) บนสลิปเครื่องรูดบัตร หรือเลขอ้างอิงจากผู้ให้บริการรับชำระ</div>
+          <div class="lb">หมายเหตุ (ไม่บังคับ)</div><div class="in" style="height:44px"></div></div>
         <div class="ft"><div class="bt">ปิด</div><div class="bt p">บันทึกการรูดบัตร</div></div></div>
-      <div class="note"><ol><li>F5: ป้ายโหมดอยู่บนสุดของแท็บเสมอ</li><li>เชื่อม EDC แล้ว → ดู 5.2</li><li>หมายเหตุ ≤255 อยู่ใต้สุด (ซ่อนใน "เพิ่มเติม")</li></ol></div></div>
-    <div class="fr"><p class="cap"><b>5.2</b> แท็บบัตร เมื่อเชื่อม EDC แล้ว <span class="pill">v2 · F5</span></p>
+      <div class="note"><ol><li>เลือกบัตรเครดิตไว้ให้ เปลี่ยนเป็นเดบิตได้</li><li>ยอดล็อกเท่ายอดค้างเสมอ ทั้งโหมด SukiPay และโหมดปกติ (บัตรแบ่งจ่ายไม่ได้) จ่ายบางส่วนด้วยวิธีอื่นแล้วใช้บัตรปิดยอดที่เหลือได้</li><li>ไม่ต้องแนบสลิป ไม่ส่งตรวจ Slip2Go</li><li>ตัดเครื่อง EDC, เลข 4 ตัวท้าย และป้ายโหมดออกตามการ์ด</li></ol></div></div>
+    <div class="fr"><p class="cap"><b>5.2</b> เลขอ้างอิงไม่ถูกต้อง</p>
       <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
         <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
         <div class="tabs"><i>฿ เงินสด</i><i>⇄ โอน</i><i>▦ QR</i><i class="on">▭ บัตร</i><i>⛟ COD</i></div>
-        <div class="bd"><div style="display:flex;gap:8px;align-items:center"><span class="pill">● โหมด: เครื่อง EDC เชื่อมแล้ว</span></div>
-          <div class="in">เครื่อง: EDC-01 (เคาน์เตอร์ 1) ▾</div>
-          <div class="info">กดส่งยอด แล้วให้ลูกค้าแตะ เสียบ หรือรูดบัตรที่เครื่อง ระบบได้ผลเองไม่ต้องกรอก</div>
-          <div class="lb" style="text-align:center">เครื่องมีปัญหา? <u style="color:var(--acc)">บันทึกเองแทน</u></div></div>
-        <div class="ft"><div class="bt">ปิด</div><div class="bt p">ส่งยอดไปเครื่อง EDC</div></div></div>
-      <div class="note">"บันทึกเองแทน" สลับไป 5.1 ป้ายเปลี่ยนเป็น "บันทึกเอง" ทันที</div></div>
+        <div class="bd"><div class="lb">ประเภทบัตร *</div><div class="chips"><i class="on">บัตรเครดิต</i><i>บัตรเดบิต</i></div>
+          <div class="lb">ยอดที่รูดบัตร</div><div class="in lock">฿690.00</div>
+          <div class="lb">เลขอ้างอิงรายการ *</div><div class="in" style="border-color:#dc2626">A1-B2</div><div style="color:#dc2626;font-size:11px">ใช้ได้เฉพาะตัวอักษรภาษาอังกฤษและตัวเลข ไม่เกิน 100 ตัว</div>
+          <div class="lb">หมายเหตุ (ไม่บังคับ)</div><div class="in" style="height:44px"></div></div>
+        <div class="ft"><div class="bt">ปิด</div><div class="bt p" style="opacity:.45">บันทึกการรูดบัตร</div></div></div>
+      <div class="note">ไม่กรอกแล้วกดบันทึก → "กรุณากรอกเลขอ้างอิงรายการ" · พิมพ์อักขระอื่นขึ้นข้อความทันที · ⚠ ประเภทบัตร เลขอ้างอิง และหมายเหตุ ยังไม่ถูกส่งไป backend จนกว่า SukiPay จะเพิ่มวิธี creditCard/debitCard ตามการ์ด 3.1</div></div>
   </div>
 </section>
 
@@ -283,10 +279,10 @@ h2{font-size:24px;margin:0 0 4px}
         <div class="ft"><div class="bt">ล้างตะกร้า</div><div class="bt p">บันทึก</div></div></div></div>
     <div class="fr"><p class="cap"><b>7.2</b> Drawer เลือกวิธี</p>
       <div class="scr"><div class="mh">วิธีการชำระเงิน<span class="x">×</span></div>
-        <div class="bd"><div class="chips"><i>โอนผ่านธนาคาร</i><i class="on">พร้อมเพย์ QR</i><i>เก็บเงินปลายทาง</i></div>
+        <div class="bd"><div class="chips"><i>โอนผ่านธนาคาร</i><i class="on">พร้อมเพย์ QR</i><i>บัตรเครดิต/เดบิต</i><i>เก็บเงินปลายทาง</i></div>
           <div class="info">ใช้กับทั้งออเดอร์ COD ใช้ได้เมื่อทุกหมวดเป็นจัดส่งหรือให้บริการที่บ้านลูกค้า</div></div>
         <div class="ft"><div class="bt">ยกเลิก</div><div class="bt p">บันทึก</div></div></div>
-      <div class="note">v2 · F10: ซ่อนบัตรในช่องทางออนไลน์ไว้ก่อน เพราะต้องใช้ลิงก์ชำระที่ยังไม่มีนิยาม จะเพิ่มเมื่อ PO เคาะในการ์ดบัตร</div></div>
+      <div class="note">v3: เพิ่มบัตรเครดิต/เดบิตตามการ์ดข้อ 1 แสดงเฉพาะสาขาที่เปิดรับบัตร หลังบันทึกเปิดหน้าต่างแท็บบัตร (7.5)</div></div>
     <div class="fr"><p class="cap"><b>7.3</b> QR ออนไลน์ (หลังบันทึก) <span class="pill">v3</span></p>
       <div class="scr"><div class="mh">ชำระเงิน <span style="color:var(--acc)">ONL-2026-0005</span><span class="x">×</span></div>
         <div class="bd"><div class="qr"></div>
@@ -301,6 +297,15 @@ h2{font-size:24px;margin:0 0 4px}
         <div class="lb" style="align-self:stretch;text-align:left">เลขอ้างอิงจากสลิป (ไม่บังคับ)</div><div class="in" style="align-self:stretch">เช่น 016342153829ABC</div></div>
         <div class="ft"><div class="bt">ยังไม่เห็นเงินเข้า</div><div class="bt p">เงินเข้าแล้ว ฿390</div></div></div>
       <div class="note">v3: เหมือน 2.3 แต่ช่องอ้างอิงเปลี่ยนเป็น "เลขอ้างอิงจากสลิป" แบบเต็ม เพราะออนไลน์ยืนยันจากสลิปที่ลูกค้าส่งมา (POS ใช้ 4 ตัวท้ายจากแอปธนาคารเหมือนเดิม) · รับ A–Z, 0–9 ยาวสุด 25 ตัว ตัดช่องว่าง/ขีดออกและแปลงเป็นตัวพิมพ์ใหญ่ให้เอง · ไม่บังคับกรอก · ใช้ทั้งจากหน้าขาย (7.3) และปุ่ม "บันทึกการชำระ" ในหน้ารายการ · ⚠ ยังไม่ถูกส่งไป backend: API บันทึกรับชำระยังไม่มีช่องเลขอ้างอิง · อนาคตถ้าใช้ QR ไดนามิกผ่าน gateway เลขธุรกรรมจะมากับ webhook และไม่ต้องกรอก</div></div>
+    <div class="fr"><p class="cap"><b>7.5</b> บัตรออนไลน์ (หลังบันทึก) <span class="pill">v3</span></p>
+      <div class="scr"><div class="mh">ชำระเงิน <span style="color:var(--acc)">ONL-2026-0006</span><span class="x">×</span></div>
+        <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿390.00</b></div>
+        <div class="bd"><div class="lb">ประเภทบัตร *</div><div class="chips"><i class="on">บัตรเครดิต</i><i>บัตรเดบิต</i></div>
+          <div class="lb">ยอดที่รูดบัตร</div><div class="in lock">฿390.00</div>
+          <div class="lb">เลขอ้างอิงรายการ *</div><div class="in">เช่น A1B2C3</div><div class="lb" style="font-size:11px">รหัสอนุมัติ (APPR CODE) บนสลิปเครื่องรูดบัตร หรือเลขอ้างอิงจากผู้ให้บริการรับชำระ</div>
+          <div class="lb">หมายเหตุ (ไม่บังคับ)</div><div class="in" style="height:44px"></div></div>
+        <div class="ft"><div class="bt">ปิด ชำระภายหลัง</div><div class="bt p">บันทึกการรูดบัตร</div></div></div>
+      <div class="note">v3: ฟอร์มเดียวกับแท็บบัตรของ POS (5.1) ไม่มีแถบแท็บเพราะล็อกวิธีที่เลือกในตะกร้า · ลูกค้าจ่ายผ่านลิงก์ของผู้ให้บริการที่ร้านใช้ แล้วพนักงานกรอกเลขอ้างอิงจากผู้ให้บริการ</div></div>
   </div>
 </section>
 

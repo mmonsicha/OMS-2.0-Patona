@@ -92,19 +92,21 @@ h2{font-size:24px;margin:0 0 4px}
 
 <section class="band" id="pos">
   <h2>1. POS — หน้าต่างชำระเงิน</h2>
-  <p class="sub">กด "ชำระเงิน" ยังไม่สร้างออเดอร์ สร้างพร้อมบันทึกการชำระตอนกดยืนยัน แท็บเรียงตามความถี่ที่ใช้ แท็บที่สาขาไม่เปิดหรือไม่ผ่านเงื่อนไขจะไม่แสดง</p>
+  <p class="sub">กด "ชำระเงิน" ยังไม่สร้างออเดอร์ สร้างเมื่อกดยืนยันชำระ หรือกด "ชำระภายหลัง" (ทุกออเดอร์ ทุกรูปแบบรับสินค้า) แท็บเรียงตามความถี่ที่ใช้ แท็บที่สาขาไม่เปิดหรือไม่ผ่านเงื่อนไขจะไม่แสดง</p>
   <div class="flow"><b>ตะกร้า</b>→<b>ชำระเงิน</b>→<b>เช็กสต็อก</b>→<b>Modal</b>→<b>ยืนยัน = สร้างออเดอร์ + ชำระ</b>→<b>สำเร็จ</b></div>
+  <div class="flow"><b>Modal</b>→<b>ชำระภายหลัง = สร้างออเดอร์ (รอชำระ)</b>→<b>ล้างตะกร้า</b>→<b>ชำระต่อจากหน้ารายการคำสั่งซื้อ</b></div>
+  <div class="flow"><b>Modal</b>→<b>✕ มุมขวาบน</b>→<b>ไม่สร้างออเดอร์ ตะกร้าอยู่ครบ</b></div>
   <div class="row">
     <div class="fr"><p class="cap"><b>1.1</b> เงินสด (default)</p>
       <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
         <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
         <div class="tabs"><i class="on">฿ เงินสด</i><i>⇄ โอน</i><i>▦ QR</i><i>▭ บัตร</i><i>⛟ COD</i></div>
-        <div class="bd"><div class="info">กดยืนยันแล้วระบบสร้างออเดอร์และบันทึกการชำระพร้อมกัน</div>
+        <div class="bd"><div class="info">ยืนยันชำระ หรือกด ชำระภายหลัง ระบบจึงสร้างออเดอร์</div>
           <div class="lb">จำนวนเงินที่รับ *</div><div class="in">฿ 1,000.00</div>
           <div class="chips"><i>พอดี</i><i>+100</i><i>+500</i><i>+1,000</i></div>
           <div class="box"><div><span>รับเงินมา</span><b>฿1,000.00</b></div><div><span>เงินทอน</span><b>฿310.00</b></div></div></div>
-        <div class="ft"><div class="bt">ปิด</div><div class="bt p">ยืนยัน</div></div></div>
-      <div class="note"><ol><li>แท็บ COD แสดงเมื่อทุกหมวดเป็นจัดส่ง/ให้บริการที่บ้าน</li><li>QR ซ่อนในโหมดปกติ</li><li>แท็บบัตรแสดงเมื่อสาขาเปิดช่องทาง "บัตร (เครื่อง EDC)" ในตั้งค่า › การชำระเงินเท่านั้น ไม่มีเครื่อง = ไม่เปิด = ไม่เห็นแท็บ</li><li>ปิด = ไม่สร้างออเดอร์ ตะกร้าอยู่ครบ</li></ol></div></div>
+        <div class="ft"><div class="bt">ชำระภายหลัง</div><div class="bt p">ยืนยัน</div></div></div>
+      <div class="note"><ol><li>แท็บ COD ไม่แสดงเมื่อออเดอร์มี รับทันที หรือ สินค้าดิจิทัล ไม่ว่าจะเป็นรูปแบบเดียวหรือหลายรูปแบบ · จัดส่ง + ให้บริการที่บ้านลูกค้า ยังมี COD</li><li>QR ซ่อนในโหมดปกติ</li><li>แท็บบัตรแสดงเมื่อสาขาเปิดช่องทาง "บัตร (เครื่อง EDC)" ในตั้งค่า › การชำระเงินเท่านั้น ไม่มีเครื่อง = ไม่เปิด = ไม่เห็นแท็บ</li><li>ชำระภายหลัง (ทุกออเดอร์) = สร้างออเดอร์สถานะรอชำระ ล้างตะกร้า แจ้ง "บันทึกออเดอร์ POS-xxx แล้ว (รอชำระ) ชำระต่อได้จากหน้ารายการคำสั่งซื้อ"</li><li>✕ มุมขวาบน = ไม่สร้างออเดอร์ ตะกร้าอยู่ครบ (ถ้าสร้าง QR ไปแล้ว ออเดอร์ถูกสร้างตอนสร้าง QR จะค้างเป็นรอชำระ)</li></ol></div></div>
     <div class="fr"><p class="cap"><b>1.2</b> โอนผ่านธนาคาร (มีอยู่แล้ว)</p>
       <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
         <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
@@ -113,7 +115,7 @@ h2{font-size:24px;margin:0 0 4px}
           <div class="lb">จำนวนเงินตามสลิป * (SukiPay)</div><div class="in">฿ 690.00 &nbsp;<span class="pill g">พอดี</span></div>
           <div class="lb">วันที่ / เวลาโอน *</div><div class="in">04/12/2569 · 10:30</div>
           <div class="in" style="border-style:dashed">⇪ แนบสลิป (POS ไม่บังคับ)</div></div>
-        <div class="ft"><div class="bt">ปิด</div><div class="bt p">ยืนยัน</div></div></div></div>
+        <div class="ft"><div class="bt">ชำระภายหลัง</div><div class="bt p">ยืนยัน</div></div></div></div>
   </div>
 </section>
 
@@ -130,7 +132,7 @@ h2{font-size:24px;margin:0 0 4px}
           <div class="lb" style="text-align:center">แสดง QR ให้ลูกค้าที่</div>
           <div class="chips" style="justify-content:center"><i class="on">จอนี้ (เต็มจอ)</i><i style="opacity:.45">จอลูกค้า · ยังไม่ได้จับคู่</i><i>เครื่อง EDC</i></div>
           <div class="lb" style="text-align:center"><u style="color:var(--acc)">ตั้งค่าจอลูกค้า</u> <span class="pill">v2 · F4</span></div></div>
-        <div class="ft"><div class="bt">ปิด</div><div class="bt p">ยืนยันรับเงิน</div></div></div>
+        <div class="ft"><div class="bt">ชำระภายหลัง</div><div class="bt p">ยืนยันรับเงิน</div></div></div>
       <div class="note"><ol><li>F4: ยังไม่ได้จับคู่จอลูกค้า/EDC → แสดงเป็นตัวเลือกที่กดไม่ได้ พร้อมลิงก์ "ตั้งค่า" (เห็นเฉพาะคนที่มีสิทธิ์ตั้งค่า คนอื่นเห็นข้อความ "ติดต่อผู้จัดการร้าน") ไม่ซ่อนเฉยๆ</li><li>ไม่มีบัญชีที่ตั้ง PromptPay ID → ซ่อนแท็บ</li></ol></div></div>
     <div class="fr wide"><p class="cap"><b>2.2</b> L1 เต็มจอ — หันจอให้ลูกค้า</p>
       <div class="scr"><div class="tv"><small class="lb">ร้านตัวอย่าง สาขาสุขุมวิท</small>
@@ -216,7 +218,7 @@ h2{font-size:24px;margin:0 0 4px}
           <div class="lb">ยอดที่รูดบัตร</div><div class="in lock">฿690.00</div>
           <div class="lb">เลขอ้างอิงรายการ *</div><div class="in">A1B2C3</div><div class="lb" style="font-size:11px">รหัสอนุมัติ (APPR CODE) บนสลิปเครื่องรูดบัตร หรือเลขอ้างอิงจากผู้ให้บริการรับชำระ</div>
           <div class="lb">หมายเหตุ (ไม่บังคับ)</div><div class="in" style="height:44px"></div></div>
-        <div class="ft"><div class="bt">ปิด</div><div class="bt p">บันทึกการรูดบัตร</div></div></div>
+        <div class="ft"><div class="bt">ชำระภายหลัง</div><div class="bt p">บันทึกการรูดบัตร</div></div></div>
       <div class="note"><ol><li>เลือกบัตรเครดิตไว้ให้ เปลี่ยนเป็นเดบิตได้</li><li>ยอดล็อกเท่ายอดค้างเสมอ ทั้งโหมด SukiPay และโหมดปกติ (บัตรแบ่งจ่ายไม่ได้) จ่ายบางส่วนด้วยวิธีอื่นแล้วใช้บัตรปิดยอดที่เหลือได้</li><li>ไม่ต้องแนบสลิป ไม่ส่งตรวจ Slip2Go</li><li>ตัดเครื่อง EDC, เลข 4 ตัวท้าย และป้ายโหมดออกตามการ์ด</li></ol></div></div>
     <div class="fr"><p class="cap"><b>5.2</b> เลขอ้างอิงไม่ถูกต้อง</p>
       <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
@@ -226,7 +228,7 @@ h2{font-size:24px;margin:0 0 4px}
           <div class="lb">ยอดที่รูดบัตร</div><div class="in lock">฿690.00</div>
           <div class="lb">เลขอ้างอิงรายการ *</div><div class="in" style="border-color:#dc2626">A1-B2</div><div style="color:#dc2626;font-size:11px">ใช้ได้เฉพาะตัวอักษรภาษาอังกฤษและตัวเลข ไม่เกิน 100 ตัว</div>
           <div class="lb">หมายเหตุ (ไม่บังคับ)</div><div class="in" style="height:44px"></div></div>
-        <div class="ft"><div class="bt">ปิด</div><div class="bt p" style="opacity:.45">บันทึกการรูดบัตร</div></div></div>
+        <div class="ft"><div class="bt">ชำระภายหลัง</div><div class="bt p" style="opacity:.45">บันทึกการรูดบัตร</div></div></div>
       <div class="note">ไม่กรอกแล้วกดบันทึก → "กรุณากรอกเลขอ้างอิงรายการ" · พิมพ์อักขระอื่นขึ้นข้อความทันที · ⚠ ประเภทบัตร เลขอ้างอิง และหมายเหตุ ยังไม่ถูกส่งไป backend จนกว่า SukiPay จะเพิ่มวิธี creditCard/debitCard ตามการ์ด 3.1</div></div>
   </div>
 </section>
@@ -240,7 +242,7 @@ h2{font-size:24px;margin:0 0 4px}
         <div class="tabs"><i>฿ เงินสด</i><i>⇄ โอน</i><i>▦ QR</i><i>▭ บัตร</i><i class="on">⛟ COD</i></div>
         <div class="bd"><div class="box"><div><span>ยอดที่ต้องเก็บปลายทาง</span><b>฿690.00</b></div><div><span class="lb">รวมค่าจัดส่ง/ค่าเดินทาง</span><span></span></div></div>
           <div class="warn">ออเดอร์จะรอเก็บเงินตอนส่งมอบ ไม่ต้องรับเงินตอนนี้</div></div>
-        <div class="ft"><div class="bt">ปิด</div><div class="bt p">บันทึกออเดอร์</div></div></div></div>
+        <div class="ft"><div class="bt">ชำระภายหลัง</div><div class="bt p">บันทึกออเดอร์</div></div></div></div>
     <div class="fr"><p class="cap"><b>6.2</b> สำเร็จ <span class="pill">v2 · F6</span></p>
       <div class="scr"><div class="ctr"><div class="dot">✓</div><b>บันทึกออเดอร์แล้ว</b><div>POS-2026-1001 <span class="pill cod">รอเก็บเงินปลายทาง</span></div>
         <div class="box" style="width:100%"><div><span>ยอดที่ต้องเก็บ</span><b>฿690.00</b></div></div>
@@ -280,7 +282,7 @@ h2{font-size:24px;margin:0 0 4px}
     <div class="fr"><p class="cap"><b>7.2</b> Drawer เลือกวิธี</p>
       <div class="scr"><div class="mh">วิธีการชำระเงิน<span class="x">×</span></div>
         <div class="bd"><div class="chips"><i>โอนผ่านธนาคาร</i><i class="on">พร้อมเพย์ QR</i><i>บัตรเครดิต/เดบิต</i><i>เก็บเงินปลายทาง</i></div>
-          <div class="info">ใช้กับทั้งออเดอร์ COD ใช้ได้เมื่อทุกหมวดเป็นจัดส่งหรือให้บริการที่บ้านลูกค้า</div></div>
+          <div class="info">ใช้กับทั้งออเดอร์ COD ใช้ได้เมื่อมีจัดส่งหรือให้บริการที่บ้านลูกค้า และไม่มีรับภายหลัง รับทันที หรือสินค้าดิจิทัล</div></div>
         <div class="ft"><div class="bt">ยกเลิก</div><div class="bt p">บันทึก</div></div></div>
       <div class="note">v3: เพิ่มบัตรเครดิต/เดบิตตามการ์ดข้อ 1 แสดงเฉพาะสาขาที่เปิดรับบัตร หลังบันทึกเปิดหน้าต่างแท็บบัตร (7.5)</div></div>
     <div class="fr"><p class="cap"><b>7.3</b> QR ออนไลน์ (หลังบันทึก) <span class="pill">v3</span></p>
@@ -337,7 +339,7 @@ h2{font-size:24px;margin:0 0 4px}
         <div class="bd"><div class="lb">กว้างน้อยกว่า 420px → grid 3 คอลัมน์ 2 แถว</div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px">
             <div class="in" style="justify-content:center;border-color:var(--acc);color:var(--acc)">฿ เงินสด</div><div class="in" style="justify-content:center">⇄ โอน</div><div class="in" style="justify-content:center">▦ QR</div><div class="in" style="justify-content:center">▭ บัตร</div><div class="in" style="justify-content:center">⛟ COD</div></div></div></div>
-      <div class="note">ชื่อแท็บสั้นคงที่ทุกจอ: เงินสด / โอน / QR / บัตร / COD พร้อมไอคอน ชื่อเต็มใช้ในเนื้อหาและใบเสร็จ ลำดับคงที่ แท็บที่ไม่เปิดใช้ซ่อนไปโดยไม่สลับลำดับ<br>เงื่อนไขแสดงแท็บ: เงินสด/โอน = เปิดช่องทางนั้น · QR = มีบัญชีที่ตั้ง PromptPay ID · บัตร = เปิดช่องทาง "บัตร (เครื่อง EDC)" · COD = ทุกหมวดเป็นจัดส่งหรือให้บริการที่บ้าน</div></div>
+      <div class="note">ชื่อแท็บสั้นคงที่ทุกจอ: เงินสด / โอน / QR / บัตร / COD พร้อมไอคอน ชื่อเต็มใช้ในเนื้อหาและใบเสร็จ ลำดับคงที่ แท็บที่ไม่เปิดใช้ซ่อนไปโดยไม่สลับลำดับ<br>เงื่อนไขแสดงแท็บ: เงินสด/โอน = เปิดช่องทางนั้น · QR = มีบัญชีที่ตั้ง PromptPay ID · บัตร = เปิดช่องทาง "บัตร (เครื่อง EDC)" · COD = ไม่มีรับทันทีและสินค้าดิจิทัลในออเดอร์ (ออนไลน์: ไม่มีรับภายหลังด้วย)</div></div>
     <div class="fr"><p class="cap"><b>9.2</b> สีสถานะชำระ (F9)</p>
       <div class="scr"><div class="bd">
         <div><span class="pill g">รอชำระ</span> เทา</div>

@@ -132,13 +132,13 @@ h2{font-size:24px;margin:0 0 4px}
       <div class="scr"><div class="mh">ชำระเงิน<span class="x">×</span></div>
         <div class="amt"><small>ยอดที่ต้องชำระ</small><b>฿690.00</b></div>
         <div class="tabs"><i>฿ เงินสด</i><i>⇄ โอน</i><i class="on">▦ QR</i><i>▭ บัตร</i><i>⛟ COD</i></div>
-        <div class="bd"><div class="in">เงินเข้า: พร้อมเพย์ 081-234-5678 ▾</div>
+        <div class="bd"><div class="lb">บัญชีพร้อมเพย์ที่รับเงิน</div><div class="chips"><i>พร้อมเพย์ 081-234-5678</i><i class="on">บจก. พาโตน่า 0-1055-61234-56-7</i></div>
           <div class="qr"></div>
           <div class="lb" style="text-align:center">แสดง QR ให้ลูกค้าที่</div>
           <div class="chips" style="justify-content:center"><i class="on">จอนี้ (เต็มจอ)</i><i style="opacity:.45">จอลูกค้า · ยังไม่ได้จับคู่</i><i>เครื่อง EDC</i></div>
           <div class="lb" style="text-align:center"><u style="color:var(--acc)">ตั้งค่าจอลูกค้า</u> <span class="pill">v2 · F4</span></div></div>
         <div class="ft split"><div class="bt gh">ยกเลิก</div><div class="bt">ชำระภายหลัง</div><div class="bt p">ยืนยันรับเงิน</div></div></div>
-      <div class="note"><ol><li>F4: ยังไม่ได้จับคู่จอลูกค้า/EDC → แสดงเป็นตัวเลือกที่กดไม่ได้ พร้อมลิงก์ "ตั้งค่า" (เห็นเฉพาะคนที่มีสิทธิ์ตั้งค่า คนอื่นเห็นข้อความ "ติดต่อผู้จัดการร้าน") ไม่ซ่อนเฉยๆ</li><li>ไม่มีบัญชีที่ตั้ง PromptPay ID → ซ่อนแท็บ</li></ol></div></div>
+      <div class="note"><ol><li>F4: ยังไม่ได้จับคู่จอลูกค้า/EDC → แสดงเป็นตัวเลือกที่กดไม่ได้ พร้อมลิงก์ "ตั้งค่า" (เห็นเฉพาะคนที่มีสิทธิ์ตั้งค่า คนอื่นเห็นข้อความ "ติดต่อผู้จัดการร้าน") ไม่ซ่อนเฉยๆ</li><li>ไม่มีบัญชีที่ตั้ง PromptPay ID → ซ่อนแท็บ</li><li>มีหลายบัญชีพร้อมเพย์ → เลือกบัญชีสำหรับ QR ครั้งนั้น (ปุ่มเลือกสูง 48px) เปลี่ยนแล้ว QR สร้างใหม่ทันที dialog ยืนยัน 2.3 แสดงบัญชีที่เลือก · จำบัญชีล่าสุดไว้ใช้ครั้งถัดไป · ล็อกไว้ขณะแสดง QR บนจอลูกค้า · มีบัญชีเดียว → แสดง "เงินเข้า: …" ตามเดิม</li></ol></div></div>
     <div class="fr wide"><p class="cap"><b>2.2</b> L1 เต็มจอ — หันจอให้ลูกค้า</p>
       <div class="scr"><div class="tv"><small class="lb">ร้านตัวอย่าง สาขาสุขุมวิท</small>
         <div class="lb">ยอดที่ต้องชำระ</div><b style="font-size:40px">฿690.00</b>
@@ -300,7 +300,7 @@ h2{font-size:24px;margin:0 0 4px}
       <div class="note">QR ส่งให้ลูกค้าพร้อมเลขออเดอร์ จึงสร้างออเดอร์ตอนกด "สร้าง QR" · ก่อนกด ยกเลิก / ✕ = ไม่สร้างออเดอร์ ตะกร้าอยู่ครบ · หลังสร้าง QR ไม่มีปุ่มยกเลิก ปิดแล้วออเดอร์ค้างเป็นรอชำระ</div></div>
     <div class="fr"><p class="cap"><b>7.3</b> QR ออนไลน์ (หลังกดสร้าง QR) <span class="pill">v3</span></p>
       <div class="scr"><div class="mh">ชำระเงิน <span style="color:var(--acc)">ONL-2026-0005</span><span class="x">×</span></div>
-        <div class="bd"><div class="qr"></div>
+        <div class="bd"><div class="lb">บัญชีพร้อมเพย์ที่รับเงิน</div><div class="chips"><i>พร้อมเพย์ 081-234-5678</i><i class="on">บจก. พาโตน่า 0-1055-61234-56-7</i></div><div class="qr"></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="bt">⤓ ดาวน์โหลด QR</div><div class="bt po">🔗 คัดลอกลิงก์</div></div>
           <div class="info">ส่งลิงก์หรือ QR ให้ลูกค้าทางแชท เห็นเงินเข้าแล้วกดยืนยันรับเงินได้เลย หรือกดชำระภายหลังแล้วค่อยยืนยันจากหน้ารายการ</div></div>
         <div class="ft split"><span></span><div class="bt">ชำระภายหลัง</div><div class="bt p">ยืนยันรับเงิน</div></div></div>

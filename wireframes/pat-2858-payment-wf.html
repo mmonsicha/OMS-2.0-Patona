@@ -89,7 +89,7 @@ h2{font-size:24px;margin:0 0 4px}
   <div class="dec"><span>บัตร: รองรับไว้ก่อน (เคาะ 4 ธ.ค.)</span><span>จอลูกค้า + EDC: รองรับไว้ก่อน</span><span>QR: เฉพาะโหมด SukiPay</span><span class="pill">v2 · แก้ตาม usability F1–F10</span></div>
 </header>
 <nav class="scroll">
-  <a href="#pos">1 POS modal</a><a href="#qr">2 พร้อมเพย์ QR</a><a href="#cd">3 จอลูกค้า</a><a href="#edc">4 EDC</a><a href="#card">5 บัตร</a><a href="#cod">6 COD</a><a href="#onl">7 ออนไลน์</a><a href="#res">8 ผลลัพธ์</a><a href="#sys">9 กติกาแท็บและสี</a><a href="#legacy">10 โหมด Legacy</a>
+  <a href="#pos">1 POS modal</a><a href="#qr">2 พร้อมเพย์ QR</a><a href="#cd">3 จอลูกค้า</a><a href="#edc">4 EDC</a><a href="#card">5 บัตร</a><a href="#cod">6 COD</a><a href="#onl">7 ออนไลน์</a><a href="#res">8 ผลลัพธ์</a><a href="#sys">9 กติกาแท็บและสี</a><a href="#legacy">10 โหมด Legacy</a><a href="#clear">11 ล้างตะกร้า</a>
 </nav>
 
 <section class="band" id="pos">
@@ -364,10 +364,12 @@ h2{font-size:24px;margin:0 0 4px}
       <div class="scr"><div class="ctr"><div class="dot">✓</div><b>ชำระเงินสำเร็จ</b><div style="font-weight:600">เลขออเดอร์ : <span style="color:var(--acc)">POS-2026-1002</span></div>
         <div class="box" style="width:100%"><div><span>ยอดที่ชำระ</span><b>฿690.00</b></div><div><span>เงินทอน</span><b style="color:var(--acc);font-size:20px">฿310.00</b></div></div></div>
         <div class="ft"><div class="bt">พิมพ์ใบเสร็จ</div><div class="bt p">ขายรายการถัดไป</div></div></div></div>
-    <div class="fr"><p class="cap"><b>8.2</b> ชำระบางส่วน (SukiPay)</p>
-      <div class="scr"><div class="ctr"><div class="dot">!</div><b>ชำระเงินบางส่วน</b>
-        <div class="box" style="width:100%"><div><span>ชำระแล้ว</span><b>฿500</b></div><div><span>ค้างชำระ</span><b>฿190</b></div></div></div>
-        <div class="ft"><div class="bt">ปิดและค้างชำระ</div><div class="bt p">ชำระเพิ่ม</div></div></div></div>
+    <div class="fr"><p class="cap"><b>8.2</b> ชำระบางส่วน (SukiPay) · ตะกร้าล้างแล้ว</p>
+      <div class="scr"><div class="ctr"><div class="dot" style="background:#FEF3C7;color:#D97706">!</div><b>ชำระเงินบางส่วน</b><div style="font-weight:600">เลขออเดอร์ : <span style="color:var(--acc)">POS-2026-1003</span></div>
+        <div class="box" style="width:100%"><div><span>ชำระแล้ว</span><b>฿900.00</b></div><div><span>ค้างชำระ</span><b style="color:#D97706;font-size:20px">฿440.00</b></div></div>
+        <div class="lb" style="text-align:center;font-size:11.5px">บันทึกออเดอร์แล้ว ตะกร้าพร้อมขายรายการถัดไป ชำระส่วนที่เหลือได้ตอนนี้ หรือภายหลังจากหน้ารายการคำสั่งซื้อ</div></div>
+        <div class="ft split"><div class="bt gh">ปิด (ค้างชำระ)</div><div class="bt p">ชำระเพิ่ม</div></div></div>
+      <div class="note"><ol><li>ชำระบางส่วนลงแล้ว = มีออเดอร์ → ล้างตะกร้าทันที (ก่อนหน้าต่างนี้ขึ้น)</li><li>ชำระเพิ่ม = เปิดหน้าต่างชำระเงินของออเดอร์เดิม ยอดค้างชำระ (ตะกร้าว่างแล้วไม่กระทบ)</li><li>ปิด (ค้างชำระ) = ปิดเฉยๆ ไม่มี toast ซ้ำ · ชำระต่อได้จากหน้ารายการคำสั่งซื้อ</li></ol></div></div>
     <div class="fr"><p class="cap"><b>8.3</b> สต็อกไม่พอ / คลังขัดข้อง</p>
       <div class="scr"><div class="ctr"><div class="dot">!</div><b>สต็อกไม่พอ</b><div class="lb">รองเท้าผ้าใบ สั่งได้อีก 1 ชิ้น · ยังไม่สร้างออเดอร์ ตะกร้าอยู่ครบ</div></div>
         <div class="ft"><div class="bt">ปิด</div><div class="bt p">แก้ตะกร้า</div></div></div></div>
@@ -432,6 +434,51 @@ h2{font-size:24px;margin:0 0 4px}
         <tr><td>แท็บ "อื่นๆ" ของหน้าต่างเดิม</td><td>—</td><td>ตัดออก</td></tr>
       </table></div></div></div>
       <div class="note">หน้าต่างเดิมของ Legacy (สร้างออเดอร์ก่อน แล้วกดย้อนกลับ = ยกเลิกออเดอร์) เลิกใช้ ทุกโหมดใช้กติกาเดียว: ยังไม่มีออเดอร์ = ไม่สร้าง · ผลลัพธ์หลังชำระ (หน้าต่างสำเร็จ, COD, toast) เหมือนกันทั้งสองโหมด</div></div>
+  </div>
+</section>
+<section class="band" id="clear">
+  <h2>11. ล้างตะกร้า (ก่อนกด / หลังกด ทุกปุ่ม)</h2>
+  <p class="lb" style="margin:0 0 12px">กติกาเดียว: <b>มีออเดอร์ถูกสร้างแล้ว = ล้างตะกร้า · ยังไม่มีออเดอร์ = ไม่ล้าง</b> · ล้าง = สินค้า, ส่วนลด, หมายเหตุ, ลูกค้า, ข้อมูลจัดส่งและที่อยู่, วิธีชำระ · หลังขายกลับไป POS + รับทันที (คงเดิม) · ออนไลน์: ช่องลูกค้าว่าง แสดง "ลูกค้า" / เลือกลูกค้า (ไม่ใช่ลูกค้าหน้าร้าน เพราะยังไม่รู้ว่าเป็นใคร)</p>
+  <div class="row">
+    <div class="fr"><p class="cap"><b>11.1</b> ก่อนกด (ตะกร้ามีของ)</p>
+      <div class="scr"><div class="bd">
+        <div class="lb">รูปแบบการรับสินค้า</div><div class="in">รับทันที + รับภายหลัง ▾</div>
+        <div class="lb">ลูกค้า</div><div class="in">สมหญิง รักดี · 081***5678</div>
+        <div class="in">กางเกงยีนส์ × 1 &nbsp; ฿890</div><div class="in">กระเป๋าผ้า × 1 &nbsp; ฿450</div>
+        <div class="lb">ส่วนลดท้ายบิล ฿0 · หมายเหตุ "ห่อของขวัญ"</div></div>
+        <div class="ft"><div class="bt po">ล้างตะกร้า</div><div class="bt p">ชำระเงิน ฿1,340</div></div></div></div>
+    <div class="fr"><p class="cap"><b>11.2</b> หลังกด · มีออเดอร์ (ล้าง)</p>
+      <div class="scr"><div class="bd">
+        <div class="lb">รูปแบบการรับสินค้า</div><div class="in">รับทันที ▾</div>
+        <div class="lb">ลูกค้า</div><div class="in">ลูกค้าหน้าร้าน ›</div>
+        <div class="in" style="height:96px;display:grid;place-items:center;color:var(--mut)">ตะกร้าสินค้า</div>
+        <div class="lb">ส่วนลด / หมายเหตุ ว่าง</div></div>
+        <div class="ft"><div class="bt dis">ล้างตะกร้า</div><div class="bt p dis">ชำระเงิน ฿0</div></div></div>
+      <div class="note">+ หน้าต่างผลลัพธ์ตามเคส (ตารางด้านล่าง) · ไม่มี toast ซ้อนหน้าต่าง</div></div>
+    <div class="fr"><p class="cap"><b>11.3</b> หลังกด · ยังไม่มีออเดอร์ (ไม่ล้าง)</p>
+      <div class="scr"><div class="bd">
+        <div class="lb">รูปแบบการรับสินค้า</div><div class="in">รับทันที + รับภายหลัง ▾</div>
+        <div class="lb">ลูกค้า</div><div class="in">สมหญิง รักดี · 081***5678</div>
+        <div class="in">กางเกงยีนส์ × 1 &nbsp; ฿890</div><div class="in">กระเป๋าผ้า × 1 &nbsp; ฿450</div>
+        <div class="lb">ส่วนลด / หมายเหตุ อยู่ครบ</div></div>
+        <div class="ft"><div class="bt po">ล้างตะกร้า</div><div class="bt p">ชำระเงิน ฿1,340</div></div></div>
+      <div class="note">ยกเลิก / ✕ / สต็อกไม่พอ → กลับมาแก้ตะกร้าแล้วกดชำระเงินใหม่ได้</div></div>
+    <div class="fr wide"><p class="cap"><b>11.4</b> ทุกปุ่ม</p>
+      <div class="scr"><div class="bd"><div class="scroll"><table class="tbl">
+        <tr><th>กด / เหตุการณ์</th><th>มีออเดอร์</th><th>ตะกร้า</th><th>หลังกดเห็นอะไร</th></tr>
+        <tr><td>ยกเลิก หรือ ✕</td><td>ไม่มี</td><td>ไม่ล้าง (11.3)</td><td>กลับไปแก้ตะกร้า</td></tr>
+        <tr><td>สต็อกไม่พอตอนยืนยัน</td><td>ไม่มี</td><td>ไม่ล้าง (11.3)</td><td>แจ้งสต็อกไม่พอ หน้าต่างและข้อมูลอยู่ครบ (8.3)</td></tr>
+        <tr><td>จ่ายครบ</td><td>มี</td><td>ล้าง (11.2)</td><td>หน้าต่างชำระเงินสำเร็จ (8.1) · ไม่มี toast</td></tr>
+        <tr><td>ชำระบางส่วน (SukiPay)</td><td>มี</td><td>ล้าง ทันทีที่ชำระลง</td><td>หน้าต่างชำระเงินบางส่วน (8.2) · ไม่มี toast</td></tr>
+        <tr><td>ชำระภายหลัง (POS / ออนไลน์)</td><td>มี</td><td>ล้าง</td><td>toast "บันทึกออเดอร์ POS-xxx แล้ว (รอชำระ)" ไม่มีหน้าต่าง</td></tr>
+        <tr><td>COD กดบันทึกออเดอร์</td><td>มี</td><td>ล้าง</td><td>หน้าต่างสำเร็จแบบ COD (6.2 / 6.2a) · ไม่มี toast</td></tr>
+        <tr><td>ชำระไม่สำเร็จ แล้วกดชำระภายหลัง</td><td>มี</td><td>ล้าง</td><td>toast พร้อมเลขออเดอร์</td></tr>
+        <tr><td>ชำระไม่สำเร็จ แล้วลองใหม่จนสำเร็จ</td><td>มี</td><td>ล้าง</td><td>เหมือนจ่ายครบ หรือชำระบางส่วน</td></tr>
+        <tr><td>โอนแนบสลิป กดบันทึก (รอตรวจสอบ)</td><td>มี</td><td>ล้าง</td><td>toast "บันทึกการชำระแล้ว รอผู้จัดการตรวจสอบสลิป" (7.6 / 7.7)</td></tr>
+        <tr><td>บันทึกและอนุมัติ แต่อนุมัติไม่สำเร็จ</td><td>มี</td><td>ล้าง</td><td>toast เตือนว่ายังรออนุมัติ</td></tr>
+        <tr><td>ยอด 0 บาท</td><td>มี</td><td>ล้าง</td><td>ไม่เปิดหน้าต่าง สร้างออเดอร์ที่ชำระแล้ว</td></tr>
+        <tr><td>Marketplace กดบันทึก</td><td>มี</td><td>ล้าง</td><td>ไม่เปิดหน้าต่าง สร้างออเดอร์ที่ชำระผ่านแพลตฟอร์ม</td></tr>
+      </table></div></div></div></div>
   </div>
 </section>
 </body>
